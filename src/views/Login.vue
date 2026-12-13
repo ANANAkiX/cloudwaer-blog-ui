@@ -1,11 +1,17 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import request from '@/api/request'
 import { setToken } from '@/stores/auth'
 import { resolveLoginRedirect } from '@/router'
 import { rsaEncryptWithPublicKey } from '@/utils/rsa'
 import { ElCard, ElForm, ElFormItem, ElInput, ElButton, ElMessage } from 'element-plus'
+import { useSettingsStore } from '@/stores/settings'
+import logoLight from '@/assets/logo.png'
+import logoDark from '@/assets/logo-white.png'
+
+const settingsStore = useSettingsStore()
+const logoSrc = computed(() => (settingsStore.isDark ? logoDark : logoLight))
 
 const router = useRouter()
 const route = useRoute()
@@ -132,6 +138,7 @@ async function onSubmit() {
     <el-card class="login-card" shadow="never">
       <template #header>
         <div class="login-head">
+          <img :src="logoSrc" alt="" class="brand-logo" />
           <h2>{{ hasRedirect ? '登录后继续' : '登录' }}</h2>
           <p class="muted">{{ hasRedirect ? '' : '使用后台账号登录' }}</p>
         </div>
@@ -208,6 +215,13 @@ async function onSubmit() {
   margin: 0 0 6px;
   font-size: 20px;
   color: var(--ink);
+}
+.brand-logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 10px;
+  object-fit: contain;
 }
 .login-head .muted {
   margin: 0;

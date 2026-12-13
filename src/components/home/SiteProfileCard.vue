@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useSettingsStore } from '@/stores/settings'
+import logoLight from '@/assets/logo.png'
+import logoDark from '@/assets/logo-white.png'
+
 defineProps<{
   siteName: string
   aboutText: string
@@ -6,11 +11,16 @@ defineProps<{
   categoryCount: number
   tagCount: number
 }>()
+
+const settingsStore = useSettingsStore()
+const logoSrc = computed(() => (settingsStore.isDark ? logoDark : logoLight))
 </script>
 
 <template>
   <el-card class="side-card site-card" shadow="never">
-    <div class="site-avatar">{{ (siteName || '云').charAt(0) }}</div>
+    <div class="site-avatar">
+      <img :src="logoSrc" alt="" class="site-logo" />
+    </div>
     <h4 class="site-name">{{ siteName }}</h4>
     <p class="muted site-desc">{{ aboutText }}</p>
     <div class="site-stats">
@@ -44,12 +54,14 @@ defineProps<{
   margin: 4px auto 12px;
   border-radius: 50%;
   background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 28px;
-  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.site-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 .site-name {
   margin: 0 0 8px;

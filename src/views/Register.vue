@@ -1,11 +1,17 @@
 <script setup lang="ts">
-import { reactive, ref, onMounted, onUnmounted } from 'vue'
+import { reactive, ref, onMounted, onUnmounted, computed } from 'vue'
 import { onBeforeRouteLeave, useRouter } from 'vue-router'
 import request from '@/api/request'
 import { setToken } from '@/stores/auth'
 import { resolveLoginRedirect } from '@/router'
 import { rsaEncryptWithPublicKey } from '@/utils/rsa'
 import { ElCard, ElForm, ElFormItem, ElInput, ElButton, ElMessage } from 'element-plus'
+import { useSettingsStore } from '@/stores/settings'
+import logoLight from '@/assets/logo.png'
+import logoDark from '@/assets/logo-white.png'
+
+const settingsStore = useSettingsStore()
+const logoSrc = computed(() => (settingsStore.isDark ? logoDark : logoLight))
 
 const router = useRouter()
 const form = reactive({
@@ -168,6 +174,7 @@ async function onSubmit() {
     <el-card class="register-card" shadow="never">
       <template #header>
         <div class="register-head">
+          <img :src="logoSrc" alt="" class="brand-logo" />
           <h2>{{ registerTicket ? '注册' : '注册新账号' }}</h2>
           <p class="muted">
             {{ registerTicket ? '注册后将自动绑定刚授权的第三方账号' : '填写以下信息创建新账号' }}
@@ -259,6 +266,13 @@ async function onSubmit() {
   margin: 0 0 6px;
   font-size: 20px;
   color: var(--ink);
+}
+.brand-logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 10px;
+  object-fit: contain;
 }
 .register-head .muted {
   margin: 0;

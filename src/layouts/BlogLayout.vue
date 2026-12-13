@@ -3,7 +3,10 @@
     <ReadingProgress/>
     <header class="site-header">
       <div class="container header-inner">
-        <router-link to="/" class="logo">{{ siteName }}</router-link>
+        <router-link to="/" class="logo">
+          <img :src="logoSrc" alt="" class="logo-mark" />
+          <span class="logo-text">{{ siteName }}</span>
+        </router-link>
         <nav class="nav">
           <router-link v-for="item in mainNavItems" :key="item.key || item.path" :to="item.path || '/'">
             {{ navLabel(item) }}
@@ -96,6 +99,8 @@ import {goLogin as goToLogin} from '@/router'
 import {ElMessage} from 'element-plus'
 import type {NavSettingItem} from '@/api/blog'
 import {getMyProfile} from '@/api/blog'
+import logoLight from '@/assets/logo.png'
+import logoDark from '@/assets/logo-white.png'
 
 const route = useRoute()
 const router = useRouter()
@@ -103,6 +108,7 @@ const store = useSettingsStore()
 const t = (k: string) => store.t(k)
 const isArticleRoute = computed(() => route.name === 'article')
 const siteName = computed(() => store.siteName)
+const logoSrc = computed(() => (store.isDark ? logoDark : logoLight))
 const footerText = computed(() => store.footerText)
 const searchEnabled = computed(() => store.searchEnabled)
 const navItems = computed(() => store.navItems)
@@ -214,10 +220,22 @@ function onLogout() {
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 22px;
   font-weight: 700;
   color: var(--ink);
   letter-spacing: 0.02em;
+}
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.logo-text {
+  line-height: 1;
 }
 
 .nav {
@@ -399,6 +417,10 @@ function onLogout() {
 
   .logo {
     font-size: 18px;
+  }
+  .logo-mark {
+    width: 24px;
+    height: 24px;
   }
 
   .nav {

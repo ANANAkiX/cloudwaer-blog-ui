@@ -1,10 +1,16 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import request from '@/api/request'
 import { setToken } from '@/stores/auth'
 import { resolveLoginRedirect } from '@/router'
+import { useSettingsStore } from '@/stores/settings'
+import logoLight from '@/assets/logo.png'
+import logoDark from '@/assets/logo-white.png'
+
+const settingsStore = useSettingsStore()
+const logoSrc = computed(() => (settingsStore.isDark ? logoDark : logoLight))
 
 const route = useRoute()
 const router = useRouter()
@@ -130,7 +136,10 @@ onMounted(async () => {
 
 <template>
   <div class="oauth-callback-page">
-    <div class="oauth-callback-tip">{{ tip }}</div>
+    <div class="oauth-callback-card">
+      <img :src="logoSrc" alt="" class="brand-logo" />
+      <div class="oauth-callback-tip">{{ tip }}</div>
+    </div>
   </div>
 </template>
 
@@ -142,7 +151,17 @@ onMounted(async () => {
   min-height: 50vh;
   padding: 48px 16px;
 }
-
+.oauth-callback-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
 .oauth-callback-tip {
   font-size: 15px;
   color: var(--muted);
